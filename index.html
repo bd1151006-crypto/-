@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高美惠 | 個人數位名片與作品集</title>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Noto Serif TC 增加文藝與專業質感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        warmgray: '#F3F1ED',
+                        sage: '#7A9082',
+                        sageDark: '#5C7063',
+                        charcoal: '#2C302E',
+                        muted: '#686D6A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #2C302E;
+        }
+        .glass-nav {
+            background: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(44, 48, 46, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage/20 selection:text-sageDark">
+
+    <!-- 導覽列 -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-stone-200/60">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-serif text-xl font-bold tracking-wider text-charcoal flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                高美惠
+            </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-muted">
+                <a href="#about" class="hover:text-sageDark transition-colors">關於我</a>
+                <a href="#skills" class="hover:text-sageDark transition-colors">專業技能</a>
+                <a href="#interests" class="hover:text-sageDark transition-colors">生活興趣</a>
+                <a href="#contact" class="px-4 py-2 rounded-full bg-charcoal text-white hover:bg-sageDark transition-colors">聯繫我</a>
+            </div>
+            <!-- 手機版選單按鈕 -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-charcoal focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-stone-200 px-6 py-4 space-y-3">
+            <a href="#about" class="block text-sm font-medium text-muted hover:text-charcoal">關於我</a>
+            <a href="#skills" class="block text-sm font-medium text-muted hover:text-charcoal">專業技能</a>
+            <a href="#interests" class="block text-sm font-medium text-muted hover:text-charcoal">生活興趣</a>
+            <a href="#contact" class="block text-sm font-medium text-sageDark font-bold">聯繫我</a>
+        </div>
+    </nav>
+
+    <!-- 主視覺區塊 (Hero Section) -->
+    <header id="about" class="pt-32 pb-20 md:pt-44 md:pb-32 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-warmgray border border-stone-200/80 text-xs font-medium text-muted mb-6">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-sage"></i>
+                <span>黎明技術學院 數位多媒體系</span>
+            </div>
+            
+            <h1 class="font-serif text-4xl md:text-6xl font-bold text-charcoal tracking-tight mb-6">
+                你好，我是<span class="text-sageDark">高美惠</span>
+            </h1>
+            
+            <p class="text-lg md:text-2xl text-muted font-light max-w-2xl mx-auto leading-relaxed mb-10">
+                「喜歡簡單生活，也喜歡認真對待每一件事。」
+            </p>
+            
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-charcoal text-white text-sm font-medium hover:bg-sageDark transition-all shadow-sm">
+                    <span>與我聯繫</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#skills" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-charcoal border border-stone-200 text-sm font-medium hover:bg-warmgray transition-all">
+                    <span>認識我的專長</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 專業技能區塊 (Skills) -->
+    <section id="skills" class="py-20 px-6 bg-white border-y border-stone-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-sage">Core Strengths</span>
+                <h2 class="font-serif text-3xl font-bold text-charcoal mt-2">專業技能與特質</h2>
+                <div class="w-12 h-1 bg-sage/40 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- 技能卡片 1：寫小說 -->
+                <div class="p-8 rounded-2xl bg-cream border border-stone-200/60 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-sage/10 text-sageDark flex items-center justify-center mb-6">
+                        <i data-lucide="feather" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-3">寫小說 · 文字敘事</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        擅長透過細膩的文字建構世界觀與人物情感，將腦海中的畫面轉化為引人入勝的故事脈絡，賦予數位多媒體作品靈魂與溫度。
+                    </p>
+                </div>
+
+                <!-- 技能卡片 2：創意發想 -->
+                <div class="p-8 rounded-2xl bg-cream border border-stone-200/60 card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-sage/10 text-sageDark flex items-center justify-center mb-6">
+                        <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal mb-3">創意發想 · 企劃構思</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        結合數位多媒體背景，善於從日常生活細節中捕捉靈感，發想具原創性與趣味性的企劃概念，為專案注入獨特視角。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 生活興趣區塊 (Interests) -->
+    <section id="interests" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest uppercase text-sage">Lifestyle & Inspiration</span>
+                <h2 class="font-serif text-3xl font-bold text-charcoal mt-2">日常興趣與靈感來源</h2>
+                <p class="text-muted text-sm mt-3">在簡單的日常節奏中，累積創作與生活的能量</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 興趣 1：讀書 -->
+                <div class="p-6 rounded-2xl bg-white border border-stone-200/60 text-center card-hover">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-warmgray text-charcoal flex items-center justify-center mb-4">
+                        <i data-lucide="book-open" class="w-6 h-6 text-sageDark"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-charcoal mb-2">讀書</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        沉浸在字裡行間，吸收不同視角的觀點與故事養分，是寫作與發想的重要基石。
+                    </p>
+                </div>
+
+                <!-- 興趣 2：睡覺 -->
+                <div class="p-6 rounded-2xl bg-white border border-stone-200/60 text-center card-hover">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-warmgray text-charcoal flex items-center justify-center mb-4">
+                        <i data-lucide="moon" class="w-6 h-6 text-sageDark"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-charcoal mb-2">睡覺</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        充足的休息是為了走更長遠的路，讓思緒沉澱重整，保持清晰且專注的狀態。
+                    </p>
+                </div>
+
+                <!-- 興趣 3：聽音樂 -->
+                <div class="p-6 rounded-2xl bg-white border border-stone-200/60 text-center card-hover">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-warmgray text-charcoal flex items-center justify-center mb-4">
+                        <i data-lucide="headphones" class="w-6 h-6 text-sageDark"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-charcoal mb-2">聽音樂</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        在旋律與節奏中尋找共鳴，音樂總能為寫作與創意發想營造最合適的氛圍。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯繫方式區塊 (Contact) -->
+    <section id="contact" class="py-20 px-6 bg-warmgray/60 border-t border-stone-200/60">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-sage">Get In Touch</span>
+                <h2 class="font-serif text-3xl font-bold text-charcoal mt-2">聯繫方式</h2>
+                <p class="text-muted text-sm mt-3">歡迎透過以下方式與我交流故事、創意或任何合作機會</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <!-- Email -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200/80 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-lg bg-cream text-sageDark">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </span>
+                            <button onclick="copyText('saithanwoimae@gmail.com', 'Email')" class="text-xs text-muted hover:text-sageDark flex items-center gap-1 bg-warmgray px-2.5 py-1 rounded-md transition-colors" title="複製 Email">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>複製</span>
+                            </button>
+                        </div>
+                        <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Email</p>
+                        <a href="mailto:saithanwoimae@gmail.com" class="text-sm font-bold text-charcoal hover:text-sageDark break-all transition-colors">
+                            saithanwoimae@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Line ID -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200/80 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-lg bg-cream text-sageDark">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </span>
+                            <button onclick="copyText('punch_woimae', 'Line ID')" class="text-xs text-muted hover:text-sageDark flex items-center gap-1 bg-warmgray px-2.5 py-1 rounded-md transition-colors" title="複製 Line ID">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>複製</span>
+                            </button>
+                        </div>
+                        <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Line ID</p>
+                        <p class="text-sm font-bold text-charcoal select-all">
+                            punch_woimae
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Instagram -->
+                <div class="bg-white p-6 rounded-2xl border border-stone-200/80 flex flex-col justify-between card-hover">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-lg bg-cream text-sageDark">
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </span>
+                            <a href="https://www.instagram.com/ssaithann_" target="_blank" rel="noopener noreferrer" class="text-xs text-muted hover:text-sageDark flex items-center gap-1 bg-warmgray px-2.5 py-1 rounded-md transition-colors">
+                                <span>前往</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                        <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Instagram</p>
+                        <a href="https://www.instagram.com/ssaithann_" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-charcoal hover:text-sageDark transition-colors">
+                            @ssaithann_
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 (Footer) -->
+    <footer class="py-8 px-6 bg-cream border-t border-stone-200/60 text-center">
+        <p class="text-xs text-muted">
+            © 2026 高美惠 · 黎明技術學院數位多媒體系. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- 複製成功提示 Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-charcoal text-white text-sm px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 z-50">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-sage"></i>
+        <span id="toast-message">已複製到剪貼簿</span>
+    </div>
+
+    <script>
+        // 初始化 Lucide Icons
+        lucide.createIcons();
+
+        // 手機版選單切換
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 點擊手機版選單連結後自動收合
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 複製文字與顯示 Toast 提示功能
+        function copyText(text, label) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-message');
+                toastMsg.textContent = `已複製 ${label}：${text}`;
+                
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2500);
+            }).catch(err => {
+                console.error('複製失敗:', err);
+            });
+        }
+    </script>
+</body>
+</html>
